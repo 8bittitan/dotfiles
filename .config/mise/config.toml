@@ -1,6 +1,5 @@
 [tools]
 golang = '1.25'
-ruby = "3.4.7"
 zig = "0.15.2"
 rust = 'latest'
 lua = "latest"
