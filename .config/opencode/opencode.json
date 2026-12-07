@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "manual",
+  "update": "auto",
+  "default_agent": "build",
+  "experimental": {
+    "todo": true,
+    "artifacts": true
+  },
+  "agents": {
+    "build": {
+      "model": "anthropic/claude-sonnet-5-5#medium"
+    },
+    "plan": {
+      "model": "anthropic/claude-opus-5-5#medium"
+    }
+  },
+  "mcp": {
+    "servers": {
+      "docsearch": {
+        "type": "remote",
+        "url": "https://mcp.algolia.com/1/docsearch/mcp"
+      },
+      "github": {
+        "type": "remote",
+        "oauth": false,
+        "disabled": true,
+        "url": "https://api.githubcopilot.com/mcp/",
+        "headers": {
+          "Authorization": "Bearer {env:OPENCODE_GITHUB_MCP_TOKEN}"
+        }
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/pauljankowski/.local/bin/browse",
+          "mcp"
+        ],
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    }
+  }
+}
