@@ -1,7 +1,7 @@
 ---
 description: Write a pull request descripton for the supplied pull request
 agent: plan
-model: anthropic/claude-haiku-5-5
+model: anthropic/claude-sonnet-5-5
 ---
 
 Please write a PR description for this PR: $ARGUMENTS.
