@@ -129,7 +129,8 @@ wk.add({
   { '<leader>sx', '<cmd>close<CR>', desc = 'Close current split' },
 })
 
-if vim.env.REX_SESSION ~= nil and vim.env.REX_SESSION ~= '' then
+--- If inside of a Rex block, allow use of Ctrl+* keybinds for navigating splits
+if vim.env.REX_BLOCK ~= nil and vim.env.REX_BLOCK ~= '' then
   vim.keymap.set('n', '<C-h>', '<C-w>h', { desc = 'Move to left split' })
   vim.keymap.set('n', '<C-j>', '<C-w>j', { desc = 'Move to bottom split' })
   vim.keymap.set('n', '<C-k>', '<C-w>k', { desc = 'Move to top split' })
