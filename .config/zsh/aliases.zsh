@@ -13,7 +13,14 @@ alias ~='cd ~';
 alias zconf='source ~/.zshrc';
 alias v='nvim';
 
-oc() { OPENCODE_GITHUB_MCP_TOKEN="$(gopass show OpenCode/github-mcp-token -o -y -u)" command opencode "$@"; }
+oc() {
+  local cfg="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/opencode.json"
+  if [[ -z $OPENCODE_GITHUB_MCP_TOKEN ]] &&
+     jq -e '.mcp.servers.github // empty | select(.disabled != true)' "$cfg" >/dev/null 2>&1; then
+    export OPENCODE_GITHUB_MCP_TOKEN="$(gopass show OpenCode/github-mcp-token -o -y -u --nosync)"
+  fi
+  command opencode "$@"
+}
 
 # Eza
 alias l="eza -lbha -o --icons --group-directories-first --hyperlink --color-scale=size"
