@@ -39,6 +39,7 @@ ffmpeg = "9.0.2"
 neovim = "0.12.6"
 "aqua:bensadeh/tailspin" = "7.0.0"
 just = "1.59.0"
+codex = "0.174.0"
 
 [settings]
 legacy_version_file = true
